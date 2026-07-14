@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clone Git Repository</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 720px; margin: 50px auto; padding: 0 16px; }
+        input, textarea { box-sizing: border-box; width: 100%; padding: 10px; margin: 8px 0 16px; }
+        button { padding: 10px 16px; cursor: pointer; }
+        textarea { min-height: 180px; font-family: monospace; }
+    </style>
+</head>
+<body>
+<h1>Clone Git Repository</h1>
+<label for="repoUrl">Repository URL</label>
+<input id="repoUrl" placeholder="https://github.com/example/project.git">
+<button onclick="cloneRepository()">Clone Repo</button>
+<h2>Result</h2>
+<textarea id="result" readonly></textarea>
+<script>
+    async function cloneRepository() {
+        const repoUrl = document.getElementById('repoUrl').value.trim();
+        const result = document.getElementById('result');
+        if (!repoUrl) {
+            result.value = 'Enter a repository URL.';
+            return;
+        }
+        result.value = 'Cloning repository...';
+        try {
+            const response = await fetch('/server1/git/clone', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({repoUrl: repoUrl})
+            });
+            result.value = await response.text();
+        } catch (error) {
+            result.value = 'Request failed: ' + error.message;
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+target/
+out/
+.idea/
+*.iml
+.mvn/wrapper/maven-wrapper.jar
+
+**/workspace/
+
+application-local.properties
